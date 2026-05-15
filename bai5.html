@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Bài tập 5 - Ajax với jQuery</title>
+    <link rel="stylesheet" href="style.css?v=2">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h2>Đăng ký hệ thống - jQuery Ajax</h2>
+
+        <div style="text-align: left;">
+            <label>Tên đăng nhập:</label>
+            <input type="text" id="username" placeholder="Nhập tên đăng nhập...">
+            <span id="info"></span>
+        </div>
+
+        <br>
+
+        <label>Mật khẩu:</label>
+        <input type="password" id="password" placeholder="Nhập mật khẩu">
+
+        <button>Đăng ký</button>
+    </div>
+
+    <script>
+        $(document).ready(function () {
+            $('#username').on('blur', function () {
+                var user = $('#username').val();
+
+                if (user.trim() === '') {
+                    $('#info').html('');
+                    return;
+                }
+
+                $('#info').html('<span style="color: gray;">Đang kiểm tra...</span>');
+
+                $.get('checkuser.php', {
+                    user: user,
+                    nocache: Math.random()
+                }, function (data) {
+                    $('#info').html(data);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

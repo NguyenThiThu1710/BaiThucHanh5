@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Bài tập 1 - AJAX</title>
+    <script src="ajax.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h2>Bài tập 1: </h2>
+        <button id="btnClick">Lấy nội dung</button>
+        <div id="info">Nội dung sẽ được thay thế</div>
+    </div>
+
+    <script>
+              var btn = document.getElementById('btnClick');
+
+        btn.onclick = function() {
+                var xmlhttp = ajaxRequest(); 
+            
+            if (!xmlhttp) {
+                alert("Trình duyệt không hỗ trợ AJAX");
+                return;
+            }
+
+            xmlhttp.onreadystatechange = function() {
+                    if (xmlhttp.readyState == 4 && xmlhttp.status == 200) {
+                    document.getElementById("info").innerHTML = xmlhttp.responseText;
+                }
+            };
+
+            xmlhttp.open("GET", "hello.txt", true);
+            xmlhttp.send();
+        };
+    </script>
+</body>
+</html>
+ <link rel="stylesheet" href="style.css?v=2">

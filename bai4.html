@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Bai Tap 4</title>
+    <script src="ajax.js"></script>
+    <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+    <div class="container">
+        <h2>Bài tập 4</h2>
+        <p>Trích xuất dữ liệu XML bằng Ajax</p>
+
+        <button onclick="loadProducts()">Tải danh sách sản phẩm</button>
+
+        <div id="result">Danh sách sản phẩm sẽ hiển thị ở đây</div>
+    </div>
+
+    <script>
+        function loadProducts() {
+            var xmlhttp = ajaxRequest();
+
+            xmlhttp.open("GET", "products_xml.php", true);
+
+            xmlhttp.onreadystatechange = function() {
+                if (this.readyState == 4 && this.status == 200) {
+                    var xmlDoc = this.responseXML;
+
+                    var titles = xmlDoc.getElementsByTagName("title");
+                    var prices = xmlDoc.getElementsByTagName("price");
+                    var dates = xmlDoc.getElementsByTagName("created_at");
+
+                    var output = "<h3>Danh sách 5 sản phẩm mới nhất</h3>";
+                    output += "<ul>";
+
+                    for (var i = 0; i < titles.length; i++) {
+                        output += "<li>";
+                        output += "<strong>" + titles[i].textContent + "</strong>";
+                        output += " - Giá: " + prices[i].textContent + " VNĐ";
+                        output += " - Ngày tạo: " + dates[i].textContent;
+                        output += "</li>";
+                    }
+
+                    output += "</ul>";
+
+                    document.getElementById("result").innerHTML = output;
+                }
+            };
+
+            xmlhttp.send(null);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Bài 7 - Đồng hồ realtime</title>
+    <link rel="stylesheet" href="style.css?v=2">
+    <script src="ajax.js"></script>
+
+    <style>
+        #clock {
+            font-size: 40px;
+            color: #007bff;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Đồng hồ thời gian máy chủ</h2>
+
+        <div id="clock">
+            Đang tải thời gian...
+        </div>
+    </div>
+
+    <script>
+        function loadTime() {
+            var xmlhttp = ajaxRequest();
+
+            xmlhttp.onreadystatechange = function () {
+                if (this.readyState == 4 && this.status == 200) {
+                    document.getElementById("clock").innerHTML = this.responseText;
+                }
+            };
+
+            var url = "time.php?nocache=" + Math.random();
+
+            xmlhttp.open("GET", url, true);
+            xmlhttp.send();
+        }
+        loadTime();
+        setInterval(loadTime, 1000);
+    </script>
+
+</body>
+</html>

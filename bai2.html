@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Bai Tap 2</title>
+    <script src="ajax.js"></script>
+     <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+    <div class="container">
+        <h3>Bài tập 2: Gửi dữ liệu AJAX</h3>
+        <input type="text" id="fullname" placeholder="Nhập họ tên và click ra ngoài">
+        <div id="result"></div>
+    </div>
+
+    <script>
+        document.getElementById('fullname').onblur = function() {
+            var val = this.value;
+            if (val === "") return;
+            
+                //sendPost(val); 
+                sendGet(val);
+                };
+
+        function sendPost(nameValue) {
+            var xmlhttp = ajaxRequest();
+            var params = "name=" + encodeURIComponent(nameValue);
+            
+            xmlhttp.open("POST", "process.php", true);
+            
+            xmlhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+            xmlhttp.setRequestHeader("Content-length", params.length);
+            
+            xmlhttp.onreadystatechange = function() {
+                if (this.readyState == 4 && this.status == 200) {
+                    document.getElementById("result").innerHTML = this.responseText;
+                }
+            };
+            xmlhttp.send(params);
+        }
+
+        function sendGet(nameValue) {
+            var xmlhttp = ajaxRequest();
+            var url = "process.php?name=" + encodeURIComponent(nameValue) + "&nocache=" + Math.random();
+            
+            xmlhttp.open("GET", url, true);
+            
+            xmlhttp.onreadystatechange = function() {
+                if (this.readyState == 4 && this.status == 200) {
+                    document.getElementById("result").innerHTML = this.responseText;
+                }
+            };
+            xmlhttp.send(null);
+        }
+    </script>
+</body>
+</html>

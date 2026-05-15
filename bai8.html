@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Bài 8 - Kiểm tra email realtime</title>
+    <link rel="stylesheet" href="style.css?v=2">
+    <script src="ajax.js"></script>
+</head>
+<body>
+
+<div class="container">
+    <h2>Kiểm tra email hợp lệ realtime</h2>
+
+    <label>Email:</label>
+    <input type="text" id="email" placeholder="Nhập email...">
+    <span id="emailInfo"></span>
+</div>
+
+<script>
+    document.getElementById("email").onkeyup = function () {
+        var email = this.value;
+        var emailInfo = document.getElementById("emailInfo");
+
+        if (email.trim() === "") {
+            emailInfo.innerHTML = "";
+            return;
+        }
+
+        var pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (!pattern.test(email)) {
+            emailInfo.innerHTML = '<span style="color:red;">Email sai định dạng</span>';
+            return;
+        }
+
+        emailInfo.innerHTML = '<span style="color:gray;">Đang kiểm tra...</span>';
+
+        var xmlhttp = ajaxRequest();
+
+        xmlhttp.onreadystatechange = function () {
+            if (this.readyState == 4 && this.status == 200) {
+                emailInfo.innerHTML = this.responseText;
+            }
+        };
+
+        var url = "checkemail.php?email=" + encodeURIComponent(email) + "&nocache=" + Math.random();
+
+        xmlhttp.open("GET", url, true);
+        xmlhttp.send();
+    };
+</script>
+
+</body>
+</html>

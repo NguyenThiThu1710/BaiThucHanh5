@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Bài 6 - Tải nội dung động</title>
+    <link rel="stylesheet" href="style.css?v=2">
+    <script src="ajax.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h2>Tải nội dung động theo lựa chọn</h2>
+
+        <label>Chọn danh mục:</label>
+        <select id="category" onchange="loadContent()">
+            <option value="">-- Chọn nội dung --</option>
+            <option value="tintuc">Tin tức</option>
+            <option value="thethao">Thể thao</option>
+            <option value="congnghe">Công nghệ</option>
+        </select>
+
+        <div id="content" style="margin-top: 20px;">
+            Nội dung sẽ hiển thị tại đây
+        </div>
+    </div>
+
+    <script>
+        function loadContent() {
+            var category = document.getElementById("category").value;
+            var content = document.getElementById("content");
+
+            if (category === "") {
+                content.innerHTML = "Vui lòng chọn một danh mục";
+                return;
+            }
+
+            content.innerHTML = "Đang tải dữ liệu...";
+
+            var xmlhttp = ajaxRequest();
+
+            xmlhttp.onreadystatechange = function () {
+                if (this.readyState == 4 && this.status == 200) {
+                    content.innerHTML = this.responseText;
+                }
+            };
+
+            var url = "content.php?category=" + category + "&nocache=" + Math.random();
+
+            xmlhttp.open("GET", url, true);
+            xmlhttp.send();
+        }
+    </script>
+</body>
+</html>
